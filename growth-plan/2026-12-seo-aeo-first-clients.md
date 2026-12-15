@@ -24,7 +24,7 @@
 ### Pickler's Pulse
 | # | Problem | Why it matters | Fix |
 |---|---|---|---|
-| 1 | **Paddle pages use `AggregateRating` schema built from other reviewers' scores** (e.g. `/paddles/joola-hyperion-pro-v/`) | Google's review-snippet rules say do not aggregate ratings from other websites. Risk: a "spammy structured data" penalty that can strip rich results site-wide. | Remove `aggregateRating` from the Product schema. Keep `Product` + `Brand`. Your scores still show on the page. |
+| 1 | **Paddle pages use `AggregateRating` schema built from other reviewers' scores** (e.g. `/paddles/joola-hyperion-pro-v/`) | Google's review-snippet rules say do not aggregate ratings from other websites. Risk: a "spammy structured data" penalty that can strip rich results site-wide. | Remove only the hidden `aggregateRating` from the Product schema. The visible Pulse Score, reviewers and source links stay exactly as they are. Later, add stars built **only** from Players' Pulse owner ratings (10+), which Google allows. |
 | 2 | Broken link `/brands/bread-butter/` → **404** (homepage links to it) | Wasted link, looks sloppy to Google. | Point the link to `/brands/bread-and-butter/` (or add a redirect). |
 | 3 | Numbers don't match: homepage says **298 lines / 40+ reviewers**; `/guide/` says **146 paddles / 20 reviewers** | AI answer engines trust consistent facts. Mismatches = less trust, fewer citations. | Either update `/guide/` numbers, or label them clearly: "Guide edition (Oct 2026): 146 paddles…" |
 | 4 | `/how-we-score/`, `/about/`, `/guide/` have **no schema** | These are your trust pages. AI reads them. | Add `AboutPage` + `Organization` to About, `Article` to How We Score, `Product` + `Offer` ($14) to Guide (no ratings). |
@@ -44,7 +44,8 @@
 I need SEO fixes on two websites I own. Make ONLY these changes. Do not change design, colors, or wording beyond what is listed. Show me each file you change.
 
 SITE 1: thepicklerspulse.com
-1. On every /paddles/ page, remove the "aggregateRating" property from the Product JSON-LD schema. Keep Product, Brand, name, image, and offers. (Google does not allow ratings aggregated from other websites.)
+1. On every /paddles/ page, remove the "aggregateRating" property from the Product JSON-LD schema ONLY. Do NOT change the visible Pulse Score, reviewer list, source links, or any on-page content. Keep Product, Brand, name, image, and offers in the schema.
+   Then: on any paddle page where Players' Pulse shows 10 or more verified owner ratings, add an "aggregateRating" built ONLY from those Players' Pulse ratings (ratingValue, ratingCount, bestRating 10, worstRating 0). Never use the reviewer-panel Pulse Score in aggregateRating.
 2. Find every link to /brands/bread-butter/ and change it to /brands/bread-and-butter/. Also add a 301 redirect from /brands/bread-butter/ to /brands/bread-and-butter/.
 3. On /guide/, make the paddle, brand, and reviewer counts match the homepage, OR label them as "Guide edition" counts with the edition date.
 4. Add JSON-LD schema:
